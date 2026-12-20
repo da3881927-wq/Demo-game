@@ -1,200 +1,199 @@
 <!DOCTYPE html>
-<html lang="en">
+<html>
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>MY GAME - Demo</title>
 <style>
-* { margin:0; padding:0; box-sizing:border-box; font-family:Arial,sans-serif; }
-body { background:#4b1d8f; color:white; padding-bottom:90px; }
-.demo-bar { background:yellow; color:black; text-align:center; font-weight:bold; padding:7px; font-size:13px; }
-header { padding:12px 15px; display:flex; justify-content:space-between; align-items:center; }
-.logo { font-size:22px; font-weight:900; color:#ffd700; }
-.logo span { color:white; font-size:11px; display:block; }
-.balance-box { background:#3a1470; border-radius:12px; padding:8px 14px; text-align:center; }
-.balance-box b { color:#ffd700; font-size:18px; }
-.top-btns { display:flex; gap:8px; padding:0 15px; }
-.top-btns button { flex:1; padding:13px; border:none; border-radius:20px; font-weight:bold; }
-.deposit { background:#ffd700; }
-.withdraw { background:white; color:#4b1d8f; }
-.banner { margin:15px; background:linear-gradient(135deg,#ff5e00,#ff2d55); border-radius:15px; padding:18px; text-align:center; }
-.banner button { background:white; color:#ff2d55; border:none; padding:11px 24px; border-radius:20px; font-weight:bold; margin-top:8px; }
-.cats { display:flex; gap:8px; overflow-x:auto; padding:5px 15px; }
-.cats button { background:#5d2aa8; color:white; border:none; padding:10px 17px; border-radius:20px; white-space:nowrap; }
-.cats button.active { background:#ffd700; color:black; font-weight:bold; }
-.section-title { padding:12px 15px 5px; font-weight:bold; display:flex; justify-content:space-between; }
-.games { display:grid; grid-template-columns:1fr 1fr 1fr; gap:10px; padding:10px 15px; }
-.game-card { background:#5d2aa8; border-radius:12px; overflow:hidden; text-align:center; padding-bottom:8px; cursor:pointer; position:relative; }
-.game-card:active { transform:scale(0.95); }
-.game-card img { width:100%; height:95px; object-fit:cover; display:block; }
-.game-card p { font-size:12px; margin-top:5px; }
-.hot { background:red; color:white; font-size:10px; padding:2px 6px; border-radius:10px; position:absolute; top:5px; left:5px; }
-footer { position:fixed; bottom:0; left:0; right:0; background:#2e0a5e; display:flex; justify-content:space-around; padding:10px 0; z-index:90; }
-footer div { text-align:center; font-size:11px; padding:5px 12px; }
-footer div span { font-size:20px; display:block; }
-footer div.active { color:#ffd700; }
-.message { position:fixed; top:60px; left:50%; transform:translateX(-50%); background:black; color:white; padding:12px 20px; border-radius:20px; z-index:20000; display:none; font-size:14px; width:85%; max-width:350px; text-align:center; }
-
-/* POPUP + GAME WINDOW - SAME STYLE */
-.overlay { position:fixed; top:0; left:0; right:0; bottom:0; background:rgba(0,0,0,0.85); display:flex; align-items:center; justify-content:center; z-index:9999; padding:20px; }
-.overlay-box { background:white; color:black; width:100%; max-width:340px; border-radius:20px; padding:22px 18px; text-align:center; }
-.overlay-box h2 { color:#4b1d8f; }
-.overlay-box h1 { color:#ff9900; font-size:32px; margin:8px 0; }
-.big-btn { display:block; width:100%; padding:15px; border:none; border-radius:25px; font-weight:bold; font-size:16px; margin-top:12px; }
-.claim-btn { background:#ff2d55; color:white; }
-.close-btn { background:#ddd; color:black; }
-.spin-btn { background:#ffd700; color:black; font-size:18px; }
-.reels { display:flex; justify-content:center; gap:10px; margin:15px 0; }
-.reel { width:70px; height:70px; background:#f0f0f0; border-radius:12px; display:flex; align-items:center; justify-content:center; font-size:38px; border:2px solid #ddd; }
-.bet-row { display:flex; gap:8px; justify-content:center; margin:10px 0; }
-.bet-row button { padding:8px 14px; border-radius:20px; border:1px solid #ccc; background:white; font-weight:bold; }
-.bet-row button.active { background:#4b1d8f; color:white; }
-.result { font-weight:bold; min-height:22px; margin-top:8px; }
+body{background:#4b1d8f;color:white;font-family:Arial;margin:0;padding-bottom:20px}
+.top{background:yellow;color:black;text-align:center;padding:7px;font-weight:bold}
+header{padding:12px 15px;display:flex;justify-content:space-between}
+.logo{font-size:22px;font-weight:900;color:#ffd700}
+.balance{background:#3a1470;border-radius:12px;padding:8px 14px;text-align:center}
+.balance b{color:#ffd700;font-size:18px}
+.games{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px;padding:15px}
+.game-btn{background:#5d2aa8;border:none;border-radius:12px;color:white;padding:0 0 8px 0}
+.game-btn img{width:100%;height:90px;object-fit:cover;display:block}
+.game-btn p{font-size:12px;margin:4px 0}
+.play-tag{background:#ffd700;color:black;font-size:11px;padding:2px 8px;border-radius:10px;font-weight:bold;display:inline-block}
+.gamebox{position:fixed;top:0;left:0;right:0;bottom:0;background:#1a0b2e;display:none;flex-direction:column;align-items:center;justify-content:center;padding:20px;z-index:9999}
+.gameinner{background:white;color:black;width:100%;max-width:340px;border-radius:20px;padding:20px;text-align:center}
+.gameinner button{width:100%;padding:14px;border:none;border-radius:25px;font-weight:bold;margin-top:10px;font-size:16px}
+.spin{background:#ffd700;color:black}
+.redbtn{background:#e11d48;color:white}
+.blackbtn{background:#111;color:white}
+.bluebtn{background:#2563eb;color:white}
+.greenbtn{background:#16a34a;color:white}
+.closeb{background:#ddd}
+.reels{display:flex;justify-content:center;gap:10px;margin:15px 0}
+.reel{width:65px;height:65px;background:#eee;border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:35px}
+.wheel{width:110px;height:110px;border-radius:50%;background:conic-gradient(red 0 50%,black 50% 100%);margin:15px auto;display:flex;align-items:center;justify-content:center}
+.wheel span{background:white;border-radius:50%;width:50px;height:50px;display:flex;align-items:center;justify-content:center;font-size:22px;font-weight:bold}
+.cards{display:flex;justify-content:center;gap:15px;margin:15px 0}
+.card{width:60px;height:85px;background:#fff;border:2px solid #333;border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:30px}
+.powerbar{height:20px;background:#eee;border-radius:10px;overflow:hidden;margin:12px 0}
+#powerfill{height:100%;width:0%;background:#f97316;transition:width 0.2s}
+.msg{position:fixed;top:60px;left:50%;transform:translateX(-50%);background:black;color:white;padding:12px 20px;border-radius:20px;display:none;width:85%;text-align:center;z-index:99999}
 </style>
 </head>
 <body>
-
-<div class="demo-bar">⚠️ DEMO ONLY - NO REAL MONEY</div>
-<div class="message" id="message"></div>
-
-<header>
-  <div class="logo">MY GAME<span>DEMO CASINO</span></div>
-  <div class="balance-box"><small>Demo Coins</small><br><b id="balance">1,000</b></div>
-</header>
-
-<div class="top-btns">
-  <button class="deposit" onclick="addCoins()">+ Get 500 Free Coins</button>
-  <button class="withdraw" onclick="showMsg('Withdraw is demo only')">Withdraw (Demo)</button>
-</div>
-
-<div class="banner">
-  <h2>🎁 Welcome Bonus</h2>
-  <p>Claim 100 Demo Coins</p>
-  <button onclick="claimBonus()">Claim Now</button>
-</div>
-
-<div class="cats">
-  <button class="active" onclick="setCat(this)">🔥 Popular</button>
-  <button onclick="setCat(this)">🎰 Slots</button>
-  <button onclick="setCat(this)">🎲 Live</button>
-  <button onclick="setCat(this)">⚽ Sports</button>
-</div>
-
-<div class="section-title"><span>Popular Games</span><span>View All ›</span></div>
+<div class="top">DEMO ONLY - NO REAL MONEY</div>
+<div class="msg" id="msg"></div>
+<header><div class="logo">MY GAME</div><div class="balance">Coins<br><b id="bal">1000</b></div></header>
+<div style="text-align:center"><button onclick="getCoins()" style="background:#ffd700;border:none;padding:12px 20px;border-radius:20px;font-weight:bold">+ Get 500 Free Coins</button></div>
 
 <div class="games">
-  <div class="game-card" onclick="openGame('Fortune Tiger','🐯')"><span class="hot">HOT</span><img src="https://via.placeholder.com/150x100/FF9900/fff?text=Tiger"><p>Fortune Tiger</p></div>
-  <div class="game-card" onclick="openGame('Super Ace','🃏')"><img src="https://via.placeholder.com/150x100/00AAFF/fff?text=Ace"><p>Super Ace</p></div>
-  <div class="game-card" onclick="openGame('Money Coming','💰')"><img src="https://via.placeholder.com/150x100/00CC66/fff?text=Money"><p>Money Coming</p></div>
-  <div class="game-card" onclick="openGame('Fortune Gems','💎')"><img src="https://via.placeholder.com/150x100/FF3366/fff?text=Gems"><p>Fortune Gems</p></div>
-  <div class="game-card" onclick="openGame('Golden Empire','👑')"><img src="https://via.placeholder.com/150x100/9933FF/fff?text=Empire"><p>Golden Empire</p></div>
-  <div class="game-card" onclick="openGame('Boxing King','🥊')"><img src="https://via.placeholder.com/150x100/FF6600/fff?text=Boxing"><p>Boxing King</p></div>
-  <div class="game-card" onclick="openGame('Crazy Time','🎡')"><img src="https://via.placeholder.com/150x100/0099FF/fff?text=Crazy"><p>Crazy Time</p></div>
-  <div class="game-card" onclick="openGame('Baccarat','♠️')"><img src="https://via.placeholder.com/150x100/333333/fff?text=Baccarat"><p>Baccarat</p></div>
-  <div class="game-card" onclick="openGame('Roulette','🎯')"><img src="https://via.placeholder.com/150x100/CC0000/fff?text=Roulette"><p>Roulette</p></div>
-</div>
-
-<!-- WELCOME POPUP -->
-<div class="overlay" id="welcomePopup">
-  <div class="overlay-box">
-    <h2>🎉 WELCOME BONUS</h2>
-    <h1>100 Coins</h1>
-    <p>Demo only. No real money.</p>
-    <button class="big-btn claim-btn" onclick="claimBonus()">Claim 100 Coins</button>
-    <button class="big-btn close-btn" onclick="closeWelcome()">Close ✕</button>
-  </div>
+<button class="game-btn" onclick="openGame('Fortune Tiger')"><img src="https://via.placeholder.com/150x100/FF9900/fff?text=Tiger"><p>Fortune Tiger</p><span class="play-tag">▶ SLOT - PLAY</span></button>
+<button class="game-btn" onclick="openGame('Super Ace')"><img src="https://via.placeholder.com/150x100/00AAFF/fff?text=Ace"><p>Super Ace</p><span class="play-tag">▶ SLOT - PLAY</span></button>
+<button class="game-btn" onclick="openGame('Money Coming')"><img src="https://via.placeholder.com/150x100/00CC66/fff?text=Money"><p>Money Coming</p><span class="play-tag">▶ SLOT - PLAY</span></button>
+<button class="game-btn" onclick="openGame('Fortune Gems')"><img src="https://via.placeholder.com/150x100/FF3366/fff?text=Gems"><p>Fortune Gems</p><span class="play-tag">▶ SLOT - PLAY</span></button>
+<button class="game-btn" onclick="openGame('Golden Empire')"><img src="https://via.placeholder.com/150x100/9933FF/fff?text=Empire"><p>Golden Empire</p><span class="play-tag">▶ SLOT - PLAY</span></button>
+<button class="game-btn" onclick="openGame('Roulette')"><img src="https://via.placeholder.com/150x100/CC0000/fff?text=Roulette"><p>Roulette</p><span class="play-tag">▶ ROULETTE - PLAY</span></button>
+<button class="game-btn" onclick="openGame('Crazy Time')"><img src="https://via.placeholder.com/150x100/0099FF/fff?text=Crazy"><p>Crazy Time</p><span class="play-tag">▶ WHEEL - PLAY</span></button>
+<button class="game-btn" onclick="openGame('Baccarat')"><img src="https://via.placeholder.com/150x100/333333/fff?text=Baccarat"><p>Baccarat</p><span class="play-tag">▶ CARDS - PLAY</span></button>
+<button class="game-btn" onclick="openGame('Boxing King')"><img src="https://via.placeholder.com/150x100/FF6600/fff?text=Boxing"><p>Boxing King</p><span class="play-tag">▶ FIGHT - PLAY</span></button>
 </div>
 
 <!-- GAME WINDOW -->
-<div class="overlay" id="gameWindow" style="display:none;">
-  <div class="overlay-box">
-    <h2 id="gameTitle">Game</h2>
-    <p id="gameEmoji" style="font-size:30px;">🐯</p>
-    <div>Bet: <b id="betAmount">10</b> coins</div>
-    <div class="bet-row">
-      <button onclick="setBet(10,this)" class="active">10</button>
-      <button onclick="setBet(50,this)">50</button>
-      <button onclick="setBet(100,this)">100</button>
-      <button onclick="setBet(200,this)">200</button>
-    </div>
-    <div class="reels">
-      <div class="reel" id="reel1">🍒</div>
-      <div class="reel" id="reel2">🍋</div>
-      <div class="reel" id="reel3">⭐</div>
-    </div>
-    <div class="result" id="gameResult">Tap SPIN to play!</div>
-    <button class="big-btn spin-btn" onclick="spin()">🎰 SPIN</button>
-    <button class="big-btn close-btn" onclick="closeGame()">Back to Home ✕</button>
-  </div>
+<div class="gamebox" id="gamebox">
+<div class="gameinner">
+<h2 id="gtitle">Game</h2>
+<p id="gdesc">Good luck!</p>
+
+<!-- SLOT AREA -->
+<div id="slotArea">
+<div class="reels"><div class="reel" id="r1">🍒</div><div class="reel" id="r2">🍋</div><div class="reel" id="r3">⭐</div></div>
+<button class="spin" onclick="playSlot()">🎰 SPIN - Bet 10</button>
 </div>
 
-<footer>
-  <div class="active" onclick="navTap(this,'Home')"><span>🏠</span>Home</div>
-  <div onclick="navTap(this,'Activity')"><span>🎁</span>Activity</div>
-  <div onclick="navTap(this,'Invite')"><span>👥</span>Invite</div>
-  <div onclick="navTap(this,'VIP')"><span>👑</span>VIP</div>
-  <div onclick="navTap(this,'Mine')"><span>👤</span>Mine</div>
-</footer>
+<!-- ROULETTE AREA -->
+<div id="rouletteArea" style="display:none">
+<div class="wheel"><span id="wheelNum">?</span></div>
+<p>Pick a color, then SPIN</p>
+<button class="redbtn" onclick="pickColor('red')">🔴 RED</button>
+<button class="blackbtn" onclick="pickColor('black')">⚫ BLACK</button>
+<button class="spin" onclick="playRoulette()">🎡 SPIN WHEEL</button>
+<p id="roulettePick">You picked: None</p>
+</div>
+
+<!-- BACCARAT AREA -->
+<div id="cardArea" style="display:none">
+<div class="cards"><div class="card" id="card1">?</div><div class="card" id="card2">?</div></div>
+<p>Player vs Banker - Pick one</p>
+<button class="bluebtn" onclick="pickSide('Player')">Player</button>
+<button class="redbtn" onclick="pickSide('Banker')">Banker</button>
+<button class="spin" onclick="playCards()">🃏 DEAL CARDS</button>
+<p id="cardPick">You picked: None</p>
+</div>
+
+<!-- BOXING AREA -->
+<div id="boxingArea" style="display:none">
+<div style="font-size:60px" id="boxer">🥊</div>
+<div class="powerbar"><div id="powerfill"></div></div>
+<p>Tap PUNCH fast to build power!</p>
+<button class="redbtn" onclick="punch()">🥊 PUNCH!</button>
+<button class="spin" onclick="finishFight()">FINISH FIGHT - Bet 10</button>
+</div>
+
+<p id="result" style="font-weight:bold;min-height:22px;margin-top:10px">Good luck!</p>
+<button class="closeb" onclick="closeGame()">Back to Home</button>
+</div>
+</div>
 
 <script>
-let balance = 1000;
-let bet = 10;
-let currentGame = 'Fortune Tiger';
-let symbols = ['🍒','🍋','⭐','💎','🐯','💰','7️⃣','🍇'];
+var balance=1000;
+var symbols=['🍒','🍋','⭐','💎','🐯','💰','7️⃣'];
+var currentGame='';
+var pickedColor='';
+var pickedSide='';
+var power=0;
 
-function updateBalance(){ document.getElementById('balance').innerText = balance.toLocaleString(); }
-function showMsg(t){ let m=document.getElementById('message'); m.innerText=t; m.style.display='block'; setTimeout(()=>m.style.display='none',2500); }
-function addCoins(){ balance+=500; updateBalance(); showMsg('You got 500 free demo coins!'); }
-function claimBonus(){ balance+=100; updateBalance(); closeWelcome(); showMsg('You got 100 coins! Balance: '+balance); }
-function closeWelcome(){ document.getElementById('welcomePopup').style.display='none'; }
-function setBet(amount, btn){ bet=amount; document.getElementById('betAmount').innerText=bet; document.querySelectorAll('.bet-row button').forEach(b=>b.classList.remove('active')); btn.classList.add('active'); }
-function openGame(name, emoji){
+function show(t){var m=document.getElementById('msg');m.innerText=t;m.style.display='block';setTimeout(function(){m.style.display='none'},2200)}
+function update(){document.getElementById('bal').innerText=balance}
+function getCoins(){balance+=500;update();show('You got 500 coins!')}
+
+function openGame(name){
   currentGame=name;
-  document.getElementById('gameTitle').innerText=name;
-  document.getElementById('gameEmoji').innerText=emoji;
-  document.getElementById('gameResult').innerText='Tap SPIN to play! Bet '+bet+' coins';
-  document.getElementById('gameWindow').style.display='flex';
+  document.getElementById('gtitle').innerText=name;
+  document.getElementById('result').innerText='Good luck in '+name+'!';
+  document.getElementById('slotArea').style.display='none';
+  document.getElementById('rouletteArea').style.display='none';
+  document.getElementById('cardArea').style.display='none';
+  document.getElementById('boxingArea').style.display='none';
+  if(name=='Roulette' || name=='Crazy Time'){
+    document.getElementById('rouletteArea').style.display='block';
+    document.getElementById('gdesc').innerText='Roulette - Pick Red or Black and spin!';
+  } else if(name=='Baccarat'){
+    document.getElementById('cardArea').style.display='block';
+    document.getElementById('gdesc').innerText='Baccarat - Pick Player or Banker!';
+  } else if(name=='Boxing King'){
+    document.getElementById('boxingArea').style.display='block';
+    document.getElementById('gdesc').innerText='Boxing - Tap PUNCH many times, then FINISH!';
+    power=0; document.getElementById('powerfill').style.width='0%';
+  } else {
+    document.getElementById('slotArea').style.display='block';
+    document.getElementById('gdesc').innerText='Slot - Spin and match 3 symbols to win!';
+  }
+  document.getElementById('gamebox').style.display='flex';
 }
-function closeGame(){ document.getElementById('gameWindow').style.display='none'; }
-function spin(){
-  if(balance < bet){ showMsg('Not enough coins! Tap + Get 500 Free Coins'); return; }
-  balance -= bet; updateBalance();
-  document.getElementById('gameResult').innerText='Spinning...';
-  // Spin animation
-  let spins=0;
-  let interval=setInterval(()=>{
-    document.getElementById('reel1').innerText=symbols[Math.floor(Math.random()*symbols.length)];
-    document.getElementById('reel2').innerText=symbols[Math.floor(Math.random()*symbols.length)];
-    document.getElementById('reel3').innerText=symbols[Math.floor(Math.random()*symbols.length)];
-    spins++;
-    if(spins>10){
-      clearInterval(interval);
-      checkWin();
+function closeGame(){document.getElementById('gamebox').style.display='none'}
+
+// SLOT
+function playSlot(){
+  if(balance<10){show('Not enough coins! Tap Get 500');return}
+  balance-=10;update();
+  document.getElementById('result').innerText='Spinning...';
+  var c=0; var t=setInterval(function(){
+    document.getElementById('r1').innerText=symbols[Math.floor(Math.random()*symbols.length)];
+    document.getElementById('r2').innerText=symbols[Math.floor(Math.random()*symbols.length)];
+    document.getElementById('r3').innerText=symbols[Math.floor(Math.random()*symbols.length)];
+    c++; if(c>8){clearInterval(t);
+      var a=document.getElementById('r1').innerText,b=document.getElementById('r2').innerText,d=document.getElementById('r3').innerText;
+      if(a==b && b==d){balance+=50;update();document.getElementById('result').innerText='🎉 JACKPOT! +50 coins!'}
+      else if(a==b||b==d||a==d){balance+=20;update();document.getElementById('result').innerText='✅ You won +20 coins!'}
+      else{document.getElementById('result').innerText='❌ Lost 10 coins. Try again!'}
     }
   },100);
 }
-function checkWin(){
-  let r1=document.getElementById('reel1').innerText;
-  let r2=document.getElementById('reel2').innerText;
-  let r3=document.getElementById('reel3').innerText;
-  let res=document.getElementById('gameResult');
-  if(r1===r2 && r2===r3){
-    let win=bet*5;
-    balance+=win; updateBalance();
-    res.innerText='🎉 JACKPOT! You won '+win+' coins in '+currentGame+'!';
-    res.style.color='green';
-  } else if(r1===r2 || r2===r3 || r1===r3){
-    let win=bet*2;
-    balance+=win; updateBalance();
-    res.innerText='✅ Nice! You won '+win+' coins!';
-    res.style.color='green';
-  } else {
-    res.innerText='❌ You lost '+bet+' coins. Try again!';
-    res.style.color='red';
-  }
+
+// ROULETTE
+function pickColor(c){pickedColor=c;document.getElementById('roulettePick').innerText='You picked: '+c.toUpperCase()}
+function playRoulette(){
+  if(!pickedColor){show('Pick RED or BLACK first!');return}
+  if(balance<10){show('Not enough coins!');return}
+  balance-=10;update();
+  var num=Math.floor(Math.random()*37);
+  var color=num%2==0?'black':'red';
+  document.getElementById('wheelNum').innerText=num;
+  if(color==pickedColor){balance+=20;update();document.getElementById('result').innerText='🎉 Number '+num+' is '+color+'! You WON +20!'}
+  else{document.getElementById('result').innerText='❌ Number '+num+' is '+color+'. You lost. Try again!'}
 }
-function setCat(btn){ document.querySelectorAll('.cats button').forEach(b=>b.classList.remove('active')); btn.classList.add('active'); showMsg('Category selected'); }
-function navTap(el,name){ document.querySelectorAll('footer div').forEach(d=>d.classList.remove('active')); el.classList.add('active'); showMsg(name+' - Coming soon'); }
+
+// BACCARAT
+function pickSide(s){pickedSide=s;document.getElementById('cardPick').innerText='You picked: '+s}
+function playCards(){
+  if(!pickedSide){show('Pick Player or Banker first!');return}
+  if(balance<10){show('Not enough coins!');return}
+  balance-=10;update();
+  var p=Math.floor(Math.random()*10)+1;
+  var b=Math.floor(Math.random()*10)+1;
+  document.getElementById('card1').innerText=p;
+  document.getElementById('card2').innerText=b;
+  var winner=p>b?'Player':(b>p?'Banker':'Tie');
+  if(winner==pickedSide){balance+=20;update();document.getElementById('result').innerText='🎉 Player '+p+' vs Banker '+b+' - '+winner+' wins! You WON +20!'}
+  else if(winner=='Tie'){document.getElementById('result').innerText='🤝 Tie! Player '+p+' vs Banker '+b}
+  else{document.getElementById('result').innerText='❌ Player '+p+' vs Banker '+b+' - '+winner+' wins. You lost.'}
+}
+
+// BOXING
+function punch(){power+=12;if(power>100)power=100;document.getElementById('powerfill').style.width=power+'%';document.getElementById('boxer').innerText=power>60?'💥':'🥊'}
+function finishFight(){
+  if(balance<10){show('Not enough coins!');return}
+  balance-=10;update();
+  if(power>=70){balance+=30;update();document.getElementById('result').innerText='🏆 KNOCKOUT! Power '+power+'% - You WON +30!'}
+  else{document.getElementById('result').innerText='😢 Power only '+power+'%. Punch more next time! Lost 10.'}
+  power=0;document.getElementById('powerfill').style.width='0%';
+}
 </script>
 </body>
 </html>
