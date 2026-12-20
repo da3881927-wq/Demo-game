@@ -7,54 +7,52 @@
 <style>
 * { margin:0; padding:0; box-sizing:border-box; font-family: Arial, sans-serif; }
 body { background:#4b1d8f; color:white; padding-bottom:90px; }
-.demo-bar { background:yellow; color:black; text-align:center; font-weight:bold; padding:7px; font-size:13px; position:sticky; top:0; z-index:100; cursor:pointer; }
+.demo-bar { background:yellow; color:black; text-align:center; font-weight:bold; padding:7px; font-size:13px; }
 header { padding:12px 15px; display:flex; justify-content:space-between; align-items:center; }
-.logo { font-size:22px; font-weight:900; color:#ffd700; cursor:pointer; }
-.logo span { color:white; font-size:11px; display:block; letter-spacing:2px; }
-.balance-box { background:#3a1470; border-radius:12px; padding:8px 14px; text-align:center; cursor:pointer; border:1px solid #ffffff33; }
-.balance-box small { color:#ccc; font-size:11px; }
-.balance-box b { font-size:16px; color:#ffd700; }
+.logo { font-size:22px; font-weight:900; color:#ffd700; }
+.logo span { color:white; font-size:11px; display:block; }
+.balance-box { background:#3a1470; border-radius:12px; padding:8px 14px; text-align:center; }
+.balance-box b { color:#ffd700; }
 .top-btns { display:flex; gap:8px; padding:0 15px; }
-.top-btns button { flex:1; padding:13px; border:none; border-radius:20px; font-weight:bold; cursor:pointer; font-size:14px; }
-.deposit { background:#ffd700; color:black; }
+.top-btns button { flex:1; padding:13px; border:none; border-radius:20px; font-weight:bold; font-size:14px; }
+.deposit { background:#ffd700; }
 .withdraw { background:white; color:#4b1d8f; }
-.banner { margin:15px; background:linear-gradient(135deg,#ff5e00,#ff2d55); border-radius:15px; padding:18px; text-align:center; cursor:pointer; }
-.banner h2 { font-size:22px; }
-.banner p { font-size:13px; margin:6px 0 10px; }
-.banner button { background:white; color:#ff2d55; border:none; padding:11px 24px; border-radius:20px; font-weight:bold; cursor:pointer; }
+.banner { margin:15px; background:linear-gradient(135deg,#ff5e00,#ff2d55); border-radius:15px; padding:18px; text-align:center; }
+.banner button { background:white; color:#ff2d55; border:none; padding:11px 24px; border-radius:20px; font-weight:bold; margin-top:8px; }
 .cats { display:flex; gap:8px; overflow-x:auto; padding:5px 15px; }
-.cats button { background:#5d2aa8; color:white; border:none; padding:10px 17px; border-radius:20px; white-space:nowrap; cursor:pointer; }
+.cats button { background:#5d2aa8; color:white; border:none; padding:10px 17px; border-radius:20px; white-space:nowrap; }
 .cats button.active { background:#ffd700; color:black; font-weight:bold; }
-.section-title { padding:12px 15px 5px; font-weight:bold; display:flex; justify-content:space-between; cursor:pointer; }
+.section-title { padding:12px 15px 5px; font-weight:bold; display:flex; justify-content:space-between; }
 .games { display:grid; grid-template-columns:1fr 1fr 1fr; gap:10px; padding:10px 15px; }
-.game-card { background:#5d2aa8; border-radius:12px; overflow:hidden; text-align:center; padding-bottom:8px; cursor:pointer; position:relative; }
-.game-card:active { transform:scale(0.96); }
+.game-card { background:#5d2aa8; border-radius:12px; overflow:hidden; text-align:center; padding-bottom:8px; }
 .game-card img { width:100%; height:95px; object-fit:cover; display:block; }
 .game-card p { font-size:12px; margin-top:5px; }
 .hot { background:red; color:white; font-size:10px; padding:2px 6px; border-radius:10px; position:absolute; top:5px; left:5px; }
-.popup { position:fixed; top:0; left:0; right:0; bottom:0; background:rgba(0,0,0,0.7); display:flex; align-items:center; justify-content:center; z-index:200; padding:20px; }
-.popup-box { background:white; color:black; width:100%; max-width:320px; border-radius:20px; padding:25px 18px; text-align:center; }
-.popup-box h2 { color:#ff2d55; font-size:24px; cursor:pointer; }
-.popup-box h1 { color:#ff9900; font-size:36px; margin:8px 0; cursor:pointer; }
-.popup-box button { background:#ff2d55; color:white; border:none; padding:13px; width:100%; border-radius:25px; font-weight:bold; margin-top:12px; cursor:pointer; font-size:15px; }
-.close { background:#eee !important; color:black !important; }
-footer { position:fixed; bottom:0; left:0; right:0; background:#2e0a5e; display:flex; justify-content:space-around; padding:10px 0; border-top:1px solid #ffffff22; z-index:90; }
-footer div { text-align:center; font-size:11px; cursor:pointer; padding:5px 12px; border-radius:10px; }
+
+/* POPUP FIXED - BIG BUTTONS, ON TOP OF EVERYTHING */
+.popup { position:fixed; top:0; left:0; right:0; bottom:0; background:rgba(0,0,0,0.8); display:flex; align-items:center; justify-content:center; z-index:9999; padding:20px; }
+.popup-box { background:white; color:black; width:100%; max-width:320px; border-radius:20px; padding:25px 18px; text-align:center; position:relative; z-index:10000; }
+.popup-box h2 { color:#ff2d55; }
+.popup-box h1 { color:#ff9900; font-size:36px; margin:8px 0; }
+.popup-btn { display:block; width:100%; padding:16px; border:none; border-radius:25px; font-weight:bold; font-size:16px; margin-top:14px; cursor:pointer; }
+.claim-btn { background:#ff2d55; color:white; }
+.close-btn { background:#ddd; color:black; }
+
+footer { position:fixed; bottom:0; left:0; right:0; background:#2e0a5e; display:flex; justify-content:space-around; padding:10px 0; z-index:90; }
+footer div { text-align:center; font-size:11px; padding:5px 12px; }
 footer div span { font-size:20px; display:block; }
-footer div.active { color:#ffd700; background:#ffffff11; }
-.message { position:fixed; top:60px; left:50%; transform:translateX(-50%); background:black; color:white; padding:12px 20px; border-radius:20px; z-index:300; display:none; font-size:14px; text-align:center; width:85%; max-width:350px; }
+footer div.active { color:#ffd700; }
+.message { position:fixed; top:60px; left:50%; transform:translateX(-50%); background:black; color:white; padding:12px 20px; border-radius:20px; z-index:20000; display:none; font-size:14px; text-align:center; width:85%; max-width:350px; }
 </style>
 </head>
 <body>
 
-<div class="demo-bar" onclick="showMsg('Demo only - No real money')">⚠️ DEMO ONLY - NO REAL MONEY - TAP TO LEARN</div>
+<div class="demo-bar">⚠️ DEMO ONLY - NO REAL MONEY</div>
 <div class="message" id="message"></div>
 
 <header>
-  <div class="logo" onclick="showMsg('MY GAME - Demo Casino')">MY GAME<span onclick="showMsg('Demo Casino - Practice version')">DEMO CASINO</span></div>
-  <div class="balance-box" onclick="showMsg('Your demo balance: ' + balance + ' coins')">
-    <small>Demo Coins - Tap me</small><br><b id="balance">1,000</b>
-  </div>
+  <div class="logo">MY GAME<span>DEMO CASINO</span></div>
+  <div class="balance-box"><small>Demo Coins</small><br><b id="balance">1,000</b></div>
 </header>
 
 <div class="top-btns">
@@ -62,10 +60,10 @@ footer div.active { color:#ffd700; background:#ffffff11; }
   <button class="withdraw" onclick="showMsg('Withdraw is demo only')">Withdraw (Demo)</button>
 </div>
 
-<div class="banner" onclick="claimBonus()">
-  <h2 onclick="event.stopPropagation(); claimBonus()">🎁 Welcome Bonus - Tap me</h2>
-  <p onclick="event.stopPropagation(); claimBonus()">Claim 100 Demo Coins to practice</p>
-  <button onclick="event.stopPropagation(); claimBonus()">Claim Now</button>
+<div class="banner">
+  <h2>🎁 Welcome Bonus</h2>
+  <p>Claim 100 Demo Coins</p>
+  <button onclick="claimBonus()">Claim Now</button>
 </div>
 
 <div class="cats">
@@ -77,7 +75,7 @@ footer div.active { color:#ffd700; background:#ffffff11; }
   <button onclick="setCat(this,'Cards')">🃏 Cards</button>
 </div>
 
-<div class="section-title" onclick="showMsg('All games - Demo list')"><span onclick="event.stopPropagation(); showMsg('Popular Games')">Popular Games</span><span onclick="event.stopPropagation(); showMsg('View All games')">View All ›</span></div>
+<div class="section-title"><span>Popular Games</span><span>View All ›</span></div>
 
 <div class="games">
   <div class="game-card" onclick="playGame('Fortune Tiger')"><span class="hot">HOT</span><img src="https://via.placeholder.com/150x100/FF9900/fff?text=Tiger"><p>Fortune Tiger</p></div>
@@ -91,15 +89,15 @@ footer div.active { color:#ffd700; background:#ffffff11; }
   <div class="game-card" onclick="playGame('Roulette')"><img src="https://via.placeholder.com/150x100/CC0000/fff?text=Roulette"><p>Roulette</p></div>
 </div>
 
-<div class="popup" id="popup" onclick="closePopup()">
-  <div class="popup-box" onclick="event.stopPropagation()">
-    <h2 onclick="showMsg('Welcome Bonus')">🎉 WELCOME BONUS</h2>
+<!-- POPUP - NO CLICK ON BACKGROUND NOW -->
+<div class="popup" id="popup">
+  <div class="popup-box">
+    <h2>🎉 WELCOME BONUS</h2>
     <p>You get demo coins for practice</p>
-    <h1 onclick="claimBonus()">100 Coins</h1>
-    <p style="font-size:12px;color:#666;">This is a demo. No real money involved.</p>
-    <button onclick="claimBonus()">Claim 100 Coins</button>
-    <button class="close" onclick="closePopup()">Close ✕</button>
-    <p style="font-size:11px;color:#999;margin-top:8px;">Tap outside this box to close too</p>
+    <h1>100 Coins</h1>
+    <p style="font-size:12px;color:#666;">Demo only. No real money.</p>
+    <button type="button" id="claimBtn" class="popup-btn claim-btn">Claim 100 Coins</button>
+    <button type="button" id="closeBtn" class="popup-btn close-btn">Close ✕</button>
   </div>
 </div>
 
@@ -120,10 +118,11 @@ function showMsg(text){
   setTimeout(()=>{ m.style.display='none'; }, 2500);
 }
 function claimBonus(){
-  balance += 100; updateBalance(); closePopup();
+  balance += 100; updateBalance();
+  document.getElementById('popup').style.display = 'none';
   showMsg('You got 100 demo coins! Balance: ' + balance);
 }
-function closePopup(){ document.getElementById('popup').style.display = 'none'; }
+function closePopup(){ document.getElementById('popup').style.display = 'none'; showMsg('Popup closed'); }
 function playGame(name){ showMsg(name + ' - Demo game opening...'); }
 function setCat(btn, name){
   document.querySelectorAll('.cats button').forEach(b=>b.classList.remove('active'));
@@ -133,8 +132,13 @@ function setCat(btn, name){
 function navTap(el, name){
   document.querySelectorAll('footer div').forEach(d=>d.classList.remove('active'));
   el.classList.add('active');
-  showMsg(name + ' page - Coming soon in practice version');
+  showMsg(name + ' page - Coming soon');
 }
+// FIX: Use direct listeners for popup buttons, not just onclick
+document.getElementById('claimBtn').addEventListener('click', claimBonus);
+document.getElementById('closeBtn').addEventListener('click', closePopup);
+document.getElementById('claimBtn').addEventListener('touchstart', claimBonus);
+document.getElementById('closeBtn').addEventListener('touchstart', closePopup);
 </script>
 </body>
 </html>
